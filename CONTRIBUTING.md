@@ -16,7 +16,7 @@ Thanks for your interest. Bug reports, evaluation results and pull requests are 
 ```sh
 git clone <your fork>
 cd lamha
-npm run fetch-assets     # model, runtime and encoder files (checked against SHA-256)
+npm run fetch-assets     # model and runtime files (checked against SHA-256)
 npm test
 ```
 
@@ -32,7 +32,7 @@ it is not found). Tests that cannot run on your machine say why they were skippe
 - If you add or update a third-party file, update `tools/assets.json` (URL, size, SHA-256) and
   `THIRD_PARTY_NOTICES.md`, and put its licence text in `third_party/licenses/`. A component whose licence does not
   clearly allow redistribution under these terms cannot be added.
-- Rebuild with `npm run build` and check the app by hand if you touched `src/app/`.
+- Rebuild with `npm run build` and check the tester by hand if you touched `tester/`.
 
 ## Reporting accuracy results
 

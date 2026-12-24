@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Lamha - forced aligner for Urdu speech. Aligns Urdu caption lines to a voiceover.
-// Copyright (C) 2026 Lamha contributors. See LICENSE (GNU AGPL v3 or later).
+// Copyright (C) 2026 Talha. See LICENSE (GNU AGPL v3 or later).
 //
 // Pipeline: Urdu text -> "slots" (sets of Latin letters a Latin CTC model can hear, some optional)
 //           -> CTC Viterbi / forward-backward over the log-probabilities of CavaAlign v1

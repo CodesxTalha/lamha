@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later. Copyright (C) 2026 Talha. Source: {{REPO_URL}} -->
+<html lang="en"><head><meta charset="windows-1252"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lamha tester</title>
+<style>
+:root{--ink:#1c2030;--mut:#5d6575;--line:#d9dde5;--bg:#f6f7f9;--acc:#1d4ed8}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:980px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:16px}
+label{display:block;font-size:13px;color:var(--mut);margin:0 0 4px}
+textarea{width:100%;height:180px;font-size:20px;line-height:1.9;direction:rtl;padding:8px;border:1px solid var(--line);border-radius:6px;resize:vertical;font-family:serif}
+button{font:inherit;padding:6px 14px;border:1px solid #b6bdcb;border-radius:6px;background:#fff;color:var(--ink);cursor:pointer}
+button:hover:not(:disabled){border-color:var(--acc)}button:disabled{opacity:.5;cursor:default}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+#bar{display:none;height:6px;background:#e5e8ee;border-radius:3px;flex:1 1 160px;min-width:160px}#barf{height:100%;width:0;background:var(--acc);border-radius:3px}
+#status{min-height:20px;margin-top:8px;font-size:14px;color:var(--mut)}#status.bad{color:#b91c1c}#status.ok{color:#15803d}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+td.tx{font-size:18px;text-align:right}
+td.flag{white-space:nowrap}td.ok{color:#15803d}td.check{color:#b45309}td.attention{color:#b91c1c}
+.msg{white-space:normal;font-size:12px;color:var(--mut);max-width:260px}
+canvas#wave{width:100%;height:80px;display:block;background:#fafbfc;border:1px solid var(--line);border-radius:6px;margin-bottom:12px}
+details{color:var(--mut);font-size:13px}
+</style></head>
+<body><main>
+<h1>Lamha tester</h1>
+<p class="sub">Forced aligner for Urdu speech. Choose a voiceover, paste the script (one line per caption) and press Align. Runs in this page; nothing is uploaded.</p>
+<div class="card">
+ <label for="audioFile">Audio file (WAV, MP3, M4A, anything this browser can decode)</label>
+ <input id="audioFile" type="file" accept="audio/*,.wav,.mp3,.m4a,.aac,.ogg,.flac">
+ <label for="script" style="margin-top:14px">Script, one line per caption</label>
+ <textarea id="script" spellcheck="false"></textarea>
+ <div class="row"><button id="btnAlign" class="pri" disabled>Align</button><div id="bar"><div id="barf"></div></div></div>
+ <div id="status"></div>
+ <audio id="aud" preload="auto"></audio>
+</div>
+<div id="results" class="card" style="display:none">
+ <div id="summary" style="margin-bottom:10px"></div>
+ <canvas id="wave" width="1800" height="120"></canvas>
+ <table><thead><tr><th>#</th><th style="text-align:right">Line</th><th>Start (s)</th><th>End (s)</th><th>Confidence</th><th>Flag</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+ <div class="row"><button id="dlJson">Download JSON</button><button id="dlSrt">Download SRT</button><button id="dlVtt">Download WebVTT</button></div>
+</div>
+<details><summary>About</summary>
+ <p>Lamha {{VERSION}}, free software under the GNU Affero General Public License v3 or later. Source code and licence texts: <a href="{{REPO_URL}}" target="_blank" rel="noopener">{{REPO_URL}}</a></p>
+ <p>This file contains the CavaAlign v1 speech model (AGPL-3.0, Cava Reader) and onnxruntime-web 1.22.0 (MIT, Microsoft).</p>
+</details>
+</main>
+<script>
+/*@BIN@*/
+</script>
+<script>
+/*@LAMHA@*/
+</script>
+<script>
+/*@FORMATS@*/
+</script>
+<script>
+/*@APP@*/
+</script>
+</body></html>

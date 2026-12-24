@@ -37,9 +37,9 @@ test('no personal data, local paths or machine names', () => {
     const t = fs.readFileSync(path.join(root, f), 'utf8');
     for (const p of pats) if (p.test(t)) hits.push(f + ' matches ' + p);
     if (arabic.test(t)) hits.push(f + ' contains a personal name in Urdu script');
-    const owner = t.replace(/github\.com\/CodesxTalha\/lamha/g, '').replace(/CodesxTalha\/lamha/g, '');
+    const owner = t.replace(/github\.com\/CodesxTalha\/lamha/g, '').replace(/CodesxTalha\/lamha/g, '').replace(/Copyright \(C\) 2026 Talha\b/g, '');
     if (f !== 'test/unit/hygiene.test.js' && new RegExp('tal' + 'ha', 'i').test(owner)) hits.push(f + ' mentions the repository owner outside a repository URL');
-    if (/[\w.+-]+@[\w-]+\.[\w.]+/.test(t.replace(/https?:\/\/\S+/g, '').replace(/noreply@users\.noreply\.github\.com|noreply@anthropic\.com/g, ''))) hits.push(f + ' contains an e-mail address');
+    if (/[\w.+-]+@[\w-]+\.[\w.]+/.test(t.replace(/https?:\/\/\S+/g, '').replace(/noreply@users\.noreply\.github\.com/g, ''))) hits.push(f + ' contains an e-mail address');
   }
   assert.deepEqual(hits, []);
 });

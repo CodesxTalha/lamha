@@ -13,8 +13,8 @@ labels: bug
 2.
 
 **Where it happened**
-- Lamha Studio, CLI or library:
-- Version (shown in the About panel, or `node bin/lamha.js --version`):
+- Tester page, CLI or library:
+- Version (`node bin/lamha.js --version`, or in the tester page under About):
 - Browser and version, or Node version:
 - Operating system:
 

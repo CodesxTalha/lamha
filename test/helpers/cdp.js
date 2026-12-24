@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Lamha contributors. See LICENSE.
+// Copyright (C) 2026 Talha. See LICENSE.
 'use strict';
 // Minimal Chrome DevTools Protocol driver for headless Chromium-family browsers (Brave, Chrome, Chromium, Edge).
 // Used by the browser tests only. Needs Node 22+ for the built-in WebSocket client.

@@ -46,7 +46,7 @@ prototype the in-browser model and Python's onnxruntime gave the same results to
 ## Known weak spots
 
 - Lines that start with a vowel or with ہ in the middle of continuous speech (ا آ ع ء ہ and similar). The worst case
-  above (201 ms) was one of these. The tool flags them orange with a note.
+  above (201 ms) was one of these. The tool flags them for review with a note.
 - Digits cannot be heard as words, and loanwords pronounced unlike their spelling confuse the sound mapping. Both are flagged.
 
 ## What has not been tested

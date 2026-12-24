@@ -1,16 +1,44 @@
 {
   "name": "lamha",
   "version": "0.1.0",
-  "description": "Lamha: forced aligner for Urdu speech. Finds when each caption line starts in a voiceover; includes a CLI, a JavaScript library and an offline caption video studio.",
+  "description": "Forced aligner for Urdu speech: finds when each caption line starts in a voiceover. Offline, ONNX-based, with a CLI, a JavaScript library and a small tester page. Writes SRT, WebVTT and JSON.",
   "license": "AGPL-3.0-or-later",
-  "keywords": ["urdu", "forced-alignment", "aligner", "captions", "subtitles", "speech", "ctc", "onnx", "webcodecs"],
+  "keywords": [
+    "urdu",
+    "forced-alignment",
+    "speech",
+    "subtitles",
+    "srt",
+    "onnx",
+    "ctc"
+  ],
   "homepage": "https://github.com/CodesxTalha/lamha#readme",
-  "repository": { "type": "git", "url": "git+https://github.com/CodesxTalha/lamha.git" },
-  "bugs": { "url": "https://github.com/CodesxTalha/lamha/issues" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CodesxTalha/lamha.git"
+  },
+  "bugs": {
+    "url": "https://github.com/CodesxTalha/lamha/issues"
+  },
   "main": "src/lamha.js",
-  "bin": { "lamha": "bin/lamha.js" },
-  "files": ["bin", "src", "tools", "docs", "third_party", "LICENSE", "THIRD_PARTY_NOTICES.md", "README.md", "CHANGELOG.md"],
-  "engines": { "node": ">=20" },
+  "bin": {
+    "lamha": "bin/lamha.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "tools",
+    "tester",
+    "docs",
+    "third_party",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "fetch-assets": "node tools/fetch-assets.js",
     "build": "node tools/build.js",

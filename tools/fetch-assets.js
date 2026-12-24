@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Lamha contributors. See LICENSE.
+// Copyright (C) 2026 Talha. See LICENSE.
 'use strict';
 // Downloads the third-party files listed in tools/assets.json into assets/ and verifies their SHA-256.
-//   node tools/fetch-assets.js              runtime + export files (needed to build the app and run the CLI)
+//   node tools/fetch-assets.js              model and runtime files (needed to run the CLI and build the tester)
 //   node tools/fetch-assets.js --reference  also the small public reference clip used by the model smoke test
 //   node tools/fetch-assets.js --check      verify what is already in assets/ without downloading
 const fs = require('fs');
@@ -14,7 +14,7 @@ const root = path.join(__dirname, '..');
 const dir = path.join(root, 'assets');
 const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, 'assets.json'), 'utf8')).assets;
 const args = new Set(process.argv.slice(2));
-const groups = new Set(['runtime', 'export']); if (args.has('--reference')) groups.add('reference');
+const groups = new Set(['runtime']); if (args.has('--reference')) groups.add('reference');
 const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
 
 async function get(url) {

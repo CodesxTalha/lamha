@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Lamha contributors. See LICENSE.
+// Copyright (C) 2026 Talha. See LICENSE.
 'use strict';
 const fs = require('fs');
 const path = require('path');
 const Lamha = require('../src/lamha.js');
 const { loadAudio16k } = require('../src/audio.js');
-const { toSrt, toVtt } = require('../src/formats.js');
+const { toSrt, toVtt, toResult, toJson } = require('../src/formats.js');
 
 const HELP = `Lamha ${Lamha.VERSION} - forced aligner for Urdu speech
 
@@ -47,7 +47,6 @@ function parseArgs(argv) {
   }
   return o;
 }
-const r3 = (v) => Math.round(v * 1000) / 1000;
 
 async function main() {
   let o;
@@ -71,17 +70,13 @@ async function main() {
   if (o.saveEmissions) fs.writeFileSync(o.saveEmissions, Buffer.from(lp.buffer, lp.byteOffset, lp.byteLength));
   const R = Lamha.align(x, lp, T, lines, o.bias !== undefined ? { bias: o.bias } : {});
   const A = Lamha.assess(R, lines);
-  const result = {
-    lamha: Lamha.VERSION, audioSeconds: r3(x.length / 16000),
-    lines: lines.map((text, i) => ({ index: i + 1, text, start: r3(R.start[i]), end: r3(R.end[i]), confidence: R.conf ? r3(R.conf[i]) : null, anchored: A[i].anchored, level: A[i].level, flags: A[i].flags, messages: A[i].messages })),
-  };
-  result.summary = { solid: A.filter((a) => a.level === 0).length, check: A.filter((a) => a.level === 1).length, attention: A.filter((a) => a.level === 2).length };
+  const result = toResult(lines, R, A, x.length / 16000, Lamha.VERSION);
   const fmt = o.out ? path.extname(o.out).slice(1).toLowerCase() : (o.format || 'json');
   let text;
   if (fmt === 'srt') text = toSrt(lines, R);
   else if (fmt === 'vtt') text = toVtt(lines, R);
   else if (fmt === 'table') text = result.lines.map((l) => String(l.index).padStart(3) + '  ' + l.start.toFixed(3).padStart(8) + '  ' + (l.level === 0 ? 'ok   ' : l.level === 1 ? 'check' : 'WARN ') + '  ' + l.text).join('\n') + '\n';
-  else if (fmt === 'json') text = JSON.stringify(result, null, 2) + '\n';
+  else if (fmt === 'json') text = toJson(result);
   else throw new Error('unknown format "' + fmt + '" (use json, srt, vtt or table)');
   if (o.out) { fs.writeFileSync(o.out, text); process.stderr.write('wrote ' + o.out + '\n'); } else process.stdout.write(text);
   process.stderr.write(result.summary.solid + ' solid, ' + result.summary.check + ' to check, ' + result.summary.attention + ' need attention (of ' + lines.length + ' lines)\n');

@@ -45,28 +45,6 @@
       "group": "runtime"
     },
     {
-      "file": "mediabunny.min.mjs",
-      "bytes": 767157,
-      "sha256": "e3792bdb58f6ea8de3d74a30b380057661a7621447a54df21090a0b3c8da8d8b",
-      "urls": [
-        "https://cdn.jsdelivr.net/npm/mediabunny@1.66.8/dist/bundles/mediabunny.min.mjs",
-        "https://unpkg.com/mediabunny@1.66.8/dist/bundles/mediabunny.min.mjs"
-      ],
-      "what": "Mediabunny 1.66.8, MP4 muxing and WebCodecs wrapper (MPL-2.0, Vanilagy)",
-      "group": "export"
-    },
-    {
-      "file": "mediabunny-aac-encoder.min.mjs",
-      "bytes": 1132902,
-      "sha256": "a39c66053ffa0128cef6e0d6821847f8132761162e91b35de20952b8711938c4",
-      "urls": [
-        "https://cdn.jsdelivr.net/npm/@mediabunny/aac-encoder@1.66.8/dist/bundles/mediabunny-aac-encoder.min.mjs",
-        "https://unpkg.com/@mediabunny/aac-encoder@1.66.8/dist/bundles/mediabunny-aac-encoder.min.mjs"
-      ],
-      "what": "@mediabunny/aac-encoder 1.66.8, WebAssembly build of FFmpeg's AAC encoder (MPL-2.0 wrapper, LGPL-2.1-or-later FFmpeg)",
-      "group": "export"
-    },
-    {
       "file": "reference/en_en.testclean1089_134686.00.wav",
       "bytes": 960044,
       "sha256": "66b405bf1c8c8ee2b4231174cf7b319421661338698441a6d54ff54a62fe9534",

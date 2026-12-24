@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Lamha contributors. See LICENSE.
+// Copyright (C) 2026 Talha. See LICENSE.
 'use strict';
 // Runs the CavaAlign v1 model (ONNX, int8) with onnxruntime-web's WebAssembly backend inside Node worker threads.
 // Needs the files fetched by `npm run fetch-assets` in assets/ (see tools/assets.json). No native dependencies.

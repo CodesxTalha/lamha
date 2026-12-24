@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Lamha contributors. See LICENSE.
+// Copyright (C) 2026 Talha. See LICENSE.
 'use strict';
 // Audio helpers for Node: WAV reading/writing, resampling to 16 kHz mono, optional ffmpeg decoding.
 const fs = require('fs');

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Copyright (C) 2026 Lamha contributors. See LICENSE.
+// Copyright (C) 2026 Talha. See LICENSE.
 'use strict';
 // Synthetic test scenario: noise "speech" bursts separated by pauses, plus fake model output (log-probabilities) in which
 // every letter of every line is planted at a known time. The planted times are the ground truth for the aligner tests.
