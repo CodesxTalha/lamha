@@ -1,0 +1,100 @@
+{
+  "_comment": "Third-party files fetched at build time. Every download is verified against sha256 before it is used. See THIRD_PARTY_NOTICES.md.",
+  "assets": [
+    {
+      "file": "cavaalign.onnx",
+      "bytes": 16020441,
+      "sha256": "79b0aeafd305ba663a399251e61b3f98be608f16edefa40b73b6e67eddc548be",
+      "urls": [
+        "https://huggingface.co/cava-reader/cavaalign-v1/resolve/8f8b0fafe5800d4d259feaf4af16eb7efd2a3d66/cavaalign.onnx"
+      ],
+      "what": "CavaAlign v1 acoustic model (AGPL-3.0, Cava Reader)",
+      "group": "runtime"
+    },
+    {
+      "file": "ort.wasm.bundle.min.mjs",
+      "bytes": 48273,
+      "sha256": "e53392ea5f0e654acf1866c16564b340661ed5d238f692c3c2bd40b940f924a2",
+      "urls": [
+        "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.wasm.bundle.min.mjs",
+        "https://unpkg.com/onnxruntime-web@1.22.0/dist/ort.wasm.bundle.min.mjs"
+      ],
+      "what": "onnxruntime-web 1.22.0 JavaScript (MIT, Microsoft)",
+      "group": "runtime"
+    },
+    {
+      "file": "ort-wasm-simd-threaded.mjs",
+      "bytes": 20856,
+      "sha256": "30dd851d9c00622940500f71ddd2ff8820c5cb65270816080175b958705385a8",
+      "urls": [
+        "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort-wasm-simd-threaded.mjs",
+        "https://unpkg.com/onnxruntime-web@1.22.0/dist/ort-wasm-simd-threaded.mjs"
+      ],
+      "what": "onnxruntime-web 1.22.0 WebAssembly loader (MIT, Microsoft)",
+      "group": "runtime"
+    },
+    {
+      "file": "ort-wasm-simd-threaded.wasm",
+      "bytes": 11210254,
+      "sha256": "71aef04959c5c1b6de461b6538e2058e306610034a85aad2742d0c7fd4533fe4",
+      "urls": [
+        "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort-wasm-simd-threaded.wasm",
+        "https://unpkg.com/onnxruntime-web@1.22.0/dist/ort-wasm-simd-threaded.wasm"
+      ],
+      "what": "onnxruntime-web 1.22.0 WebAssembly binary (MIT, Microsoft, plus bundled third-party code)",
+      "group": "runtime"
+    },
+    {
+      "file": "mediabunny.min.mjs",
+      "bytes": 767157,
+      "sha256": "e3792bdb58f6ea8de3d74a30b380057661a7621447a54df21090a0b3c8da8d8b",
+      "urls": [
+        "https://cdn.jsdelivr.net/npm/mediabunny@1.66.8/dist/bundles/mediabunny.min.mjs",
+        "https://unpkg.com/mediabunny@1.66.8/dist/bundles/mediabunny.min.mjs"
+      ],
+      "what": "Mediabunny 1.66.8, MP4 muxing and WebCodecs wrapper (MPL-2.0, Vanilagy)",
+      "group": "export"
+    },
+    {
+      "file": "mediabunny-aac-encoder.min.mjs",
+      "bytes": 1132902,
+      "sha256": "a39c66053ffa0128cef6e0d6821847f8132761162e91b35de20952b8711938c4",
+      "urls": [
+        "https://cdn.jsdelivr.net/npm/@mediabunny/aac-encoder@1.66.8/dist/bundles/mediabunny-aac-encoder.min.mjs",
+        "https://unpkg.com/@mediabunny/aac-encoder@1.66.8/dist/bundles/mediabunny-aac-encoder.min.mjs"
+      ],
+      "what": "@mediabunny/aac-encoder 1.66.8, WebAssembly build of FFmpeg's AAC encoder (MPL-2.0 wrapper, LGPL-2.1-or-later FFmpeg)",
+      "group": "export"
+    },
+    {
+      "file": "reference/en_en.testclean1089_134686.00.wav",
+      "bytes": 960044,
+      "sha256": "66b405bf1c8c8ee2b4231174cf7b319421661338698441a6d54ff54a62fe9534",
+      "urls": [
+        "https://huggingface.co/cava-reader/cavaalign-v1/resolve/8f8b0fafe5800d4d259feaf4af16eb7efd2a3d66/reference/en_en.testclean1089_134686.00.wav"
+      ],
+      "what": "CavaAlign reference clip, English, LibriSpeech test-clean (CC BY 4.0); used only by the optional model smoke test",
+      "group": "reference"
+    },
+    {
+      "file": "reference/en_en.testclean1089_134686.00.txt",
+      "bytes": 427,
+      "sha256": "23f4d6cadeb602d94162abdbb5dfbe474f1f9b4c666673cebf88a29e349f8983",
+      "urls": [
+        "https://huggingface.co/cava-reader/cavaalign-v1/resolve/8f8b0fafe5800d4d259feaf4af16eb7efd2a3d66/reference/en_en.testclean1089_134686.00.txt"
+      ],
+      "what": "transcript of the reference clip",
+      "group": "reference"
+    },
+    {
+      "file": "reference/en_en.testclean1089_134686.00.expected.json",
+      "bytes": 7528,
+      "sha256": "c9da619d1deb006ab92fa9d89c4fad04e46c168540d2287abbac25ad5ab4e1eb",
+      "urls": [
+        "https://huggingface.co/cava-reader/cavaalign-v1/resolve/8f8b0fafe5800d4d259feaf4af16eb7efd2a3d66/reference/en_en.testclean1089_134686.00.expected.json"
+      ],
+      "what": "expected output of the reference clip (word times, log-prob frame count)",
+      "group": "reference"
+    }
+  ]
+}
